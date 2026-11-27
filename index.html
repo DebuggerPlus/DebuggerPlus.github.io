@@ -106,7 +106,24 @@
   "use strict";
   const USER = "DebuggerPlus";
   const ORG = "AI-Agents-by-DebuggerPlus";
-  const EXCLUDE = new Set(["pages-demo"]);
+  // Curated list of projects shown on the page (owner/name). Everything else stays on GitHub only.
+  const FEATURED = new Set([
+    "DebuggerPlus/CryptoWidgetWPF",
+    "DebuggerPlus/ScreenRecorder",
+    "DebuggerPlus/SmartAssistant2025",
+    "DebuggerPlus/WpfGuiController",
+    "AI-Agents-by-DebuggerPlus/DexterTypeWpf",
+    "AI-Agents-by-DebuggerPlus/EnglishTutorBot",
+    "AI-Agents-by-DebuggerPlus/AndroidEnglishTutor",
+    "AI-Agents-by-DebuggerPlus/AndroidVoiceClient2026",
+    "AI-Agents-by-DebuggerPlus/NousPortalCloudHermes",
+    "AI-Agents-by-DebuggerPlus/CloudHermesDashboard",
+    "AI-Agents-by-DebuggerPlus/Hermes",
+    "AI-Agents-by-DebuggerPlus/TaskerToWpf",
+    "AI-Agents-by-DebuggerPlus/ProjectStructureAnalyzer",
+    "AI-Agents-by-DebuggerPlus/ClaudeChatWPF",
+    "AI-Agents-by-DebuggerPlus/GeminiChat"
+  ]);
   const COLOR = { "C#":"#178600","C++":"#f34b7d","C":"#555555","Python":"#3572A5","JavaScript":"#f1e05a",
     "TypeScript":"#3178c6","HTML":"#e34c26","CSS":"#563d7c","Java":"#b07219","MQL5":"#4a76b8",
     "MQL4":"#62A8D6","Shell":"#89e051","PowerShell":"#012456","Kotlin":"#A97BFF","Go":"#00ADD8" };
@@ -114,14 +131,14 @@
   const DICT = {
     en: { title:"DebuggerPlus — Repositories & Projects", navPortfolio:"Portfolio", navGithub:"GitHub ↗",
       h1:"Repositories & Projects",
-      hero:"Desktop applications, AI-powered tools, automation systems and experimental software — the public side of what I build. Live from the GitHub API.",
-      barHeading:"Public repositories", noDesc:"No description provided.", empty:"No public repositories to show.",
+      hero:"Desktop applications, AI-powered tools and automation systems — the projects I keep building. Names and descriptions come live from the GitHub API.",
+      barHeading:"Featured projects", noDesc:"No description provided.", empty:"No projects to show.",
       loading:"Loading repositories…", liveBadge:"Live ↗",
       footNote:"© DebuggerPlus · Built with curiosity", footPortfolio:"Developer portfolio →" },
     ru: { title:"DebuggerPlus — Репозитории и проекты", navPortfolio:"Портфолио", navGithub:"GitHub ↗",
       h1:"Репозитории и проекты",
-      hero:"Десктопные приложения, инструменты с ИИ, системы автоматизации и экспериментальное ПО — публичная сторона того, что я делаю. Данные подтягиваются с GitHub API.",
-      barHeading:"Публичные репозитории", noDesc:"Описание не указано.", empty:"Нет публичных репозиториев.",
+      hero:"Десктопные приложения, инструменты с ИИ и системы автоматизации — проекты, которые я развиваю. Названия и описания подтягиваются с GitHub API.",
+      barHeading:"Избранные проекты", noDesc:"Описание не указано.", empty:"Проектов пока нет.",
       loading:"Загрузка репозиториев…", liveBadge:"Сайт ↗",
       footNote:"© DebuggerPlus · Сделано из любопытства", footPortfolio:"Портфолио разработчика →" }
   };
@@ -163,12 +180,18 @@
   };
 
   const FALLBACK = [
-    { name:"EnglishTutorBot", html_url:"https://github.com/AI-Agents-by-DebuggerPlus/EnglishTutorBot",
-      description:"AI-powered English learning assistant for vocabulary practice and conversational learning.", language:"C#" },
-    { name:"ScreenRecorder", html_url:"https://github.com/DebuggerPlus/ScreenRecorder",
-      description:"Windows screen recording utility with configurable capture sources, regions and audio options.", language:"C#" },
-    { name:"Hermes AI Ecosystem", html_url:"https://github.com/AI-Agents-by-DebuggerPlus",
-      description:"Autonomous AI agents, persistent memory, specialized roles and task routing.", language:"Python" }
+    { name:"DexterTypeWpf", html_url:"https://github.com/AI-Agents-by-DebuggerPlus/DexterTypeWpf", owner:ORG,
+      description:"Dexter Typing - touch-typing trainer (WPF, .NET 8): lessons, on-screen keyboard, speed and accuracy.", language:"C#" },
+    { name:"EnglishTutorBot", html_url:"https://github.com/AI-Agents-by-DebuggerPlus/EnglishTutorBot", owner:ORG,
+      description:"Telegram bot for learning English: exercises, answer checking and progress.", language:"C#" },
+    { name:"AndroidEnglishTutor", html_url:"https://github.com/AI-Agents-by-DebuggerPlus/AndroidEnglishTutor", owner:ORG,
+      description:"Offline Android app for learning English: lessons, placement test, progress and Bluetooth headset control.", language:"Kotlin" },
+    { name:"ScreenRecorder", html_url:"https://github.com/DebuggerPlus/ScreenRecorder", owner:USER,
+      description:"Windows screen recorder (.NET/WPF): screen and audio capture via FFmpeg and NAudio, built-in video library.", language:"C#" },
+    { name:"Hermes", html_url:"https://github.com/AI-Agents-by-DebuggerPlus/Hermes", owner:ORG,
+      description:"Hermes - .NET/WPF suite: Binance terminals, desktop automation, remote terminal and learning modules.", language:"C#" },
+    { name:"CryptoWidgetWPF", html_url:"https://github.com/DebuggerPlus/CryptoWidgetWPF", owner:USER,
+      description:"Frameless WPF desktop widget: live Binance ticker and clock on a transparent always-on-top panel.", language:"C#" }
   ];
 
   function render() {
@@ -217,7 +240,7 @@
       .then(r => r.ok ? r.json() : [])
       .then(o => [...u.map(x => ({ ...x, owner: USER })), ...o.map(x => ({ ...x, owner: ORG }))]))
     .then(list => list
-      .filter(r => !r.fork && !r.archived && !EXCLUDE.has(r.name) && !r.name.endsWith(".github.io"))
+      .filter(r => FEATURED.has(`${r.owner}/${r.name}`))
       .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)))
     .then(rs => { DATA = rs; render(); })
     .catch(() => { DATA = FALLBACK; render(); });
