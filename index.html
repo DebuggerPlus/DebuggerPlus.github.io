@@ -60,13 +60,6 @@
   .repo .lang-dot { display: inline-flex; align-items: center; gap: 6px; }
   .repo .lang-dot i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .status { color: var(--muted); font-size: 14px; padding: 24px 0; }
-  .contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-  .contacts .comm { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--border);
-          border-radius: 14px; padding: 18px 20px; transition: transform .18s, border-color .18s; }
-  .contacts .comm:hover { transform: translateY(-3px); border-color: #48515b; text-decoration: none; }
-  .contacts .comm h3 { margin: 0; font-size: 16px; color: #e6edf3; }
-  .contacts .comm .val { margin: 0; font-size: 13px; color: var(--accent); word-break: break-all; }
-  .contacts .comm .note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
   footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted);
            display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 </style>
@@ -78,7 +71,6 @@
     <div class="top-right">
       <nav class="links">
         <a href="/portfolio/" data-i18n="navPortfolio">Portfolio</a>
-        <a href="#contacts" data-i18n="navContacts">Contacts</a>
         <a href="https://github.com/DebuggerPlus?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub ↗</a>
       </nav>
       <div class="lang" role="group" aria-label="Language / Язык">
@@ -103,27 +95,6 @@
     <p class="status" data-i18n="loading">Loading repositories…</p>
   </div>
 
-  <section id="contacts" style="margin-top:44px">
-    <div class="bar"><h2 data-i18n="ctHeading">Contacts</h2></div>
-    <div class="contacts">
-      <a class="comm" href="https://github.com/DexterEcoSystem" target="_blank" rel="noopener noreferrer">
-        <h3 data-i18n="c1t">GitHub</h3>
-        <p class="val">github.com/DexterEcoSystem</p>
-        <p class="note" data-i18n="c1p">Ecosystem organisation: repositories, code and materials.</p>
-      </a>
-      <a class="comm" data-telegram-link href="https://t.me/+VZqVCpr4hNoyYmI5" target="_blank" rel="noopener noreferrer">
-        <h3 data-i18n="c3t">Telegram group</h3>
-        <p class="val"><span data-telegram-url>t.me/+VZqVCpr4hNoyYmI5</span></p>
-        <p class="note" data-i18n="c3p">Community: project discussions and learning.</p>
-      </a>
-      <a class="comm" data-discord-link href="https://discord.gg/hMyK8P5nV7" target="_blank" rel="noopener noreferrer">
-        <h3>Discord</h3>
-        <p class="val"><span data-discord-url>discord.gg/hMyK8P5nV7</span></p>
-        <p class="note" data-i18n="c4p">Chat and support for community members.</p>
-      </a>
-    </div>
-  </section>
-
   <footer>
     <span data-i18n="footNote">© DebuggerPlus · Built with curiosity</span>
     <span><a href="/portfolio/" data-i18n="footPortfolio">Developer portfolio →</a></span>
@@ -135,8 +106,6 @@
   "use strict";
   const USER = "DebuggerPlus";
   const ORG = "AI-Agents-by-DebuggerPlus";
-  const TELEGRAM = { ru: "https://t.me/+vQQ7zkvA4v1lZDgx", en: "https://t.me/+VZqVCpr4hNoyYmI5" };
-  const DISCORD  = { ru: "https://discord.gg/VET58PT6dJ", en: "https://discord.gg/hMyK8P5nV7" };
   // Curated list of projects shown on the page (owner/name). Everything else stays on GitHub only.
   const FEATURED = new Set([
     "DebuggerPlus/CryptoWidgetWPF",
@@ -165,20 +134,12 @@
       hero:"Desktop applications, AI-powered tools and automation systems — the projects I keep building. Names and descriptions come live from the GitHub API.",
       barHeading:"Featured projects", noDesc:"No description provided.", empty:"No projects to show.",
       loading:"Loading repositories…", liveBadge:"Live ↗",
-      navContacts:"Contacts", ctHeading:"Contacts",
-      c1t:"GitHub", c1p:"Ecosystem organisation: repositories, code and materials.",
-      c3t:"Telegram group", c3p:"Community: project discussions and learning.",
-      c4p:"Chat and support for community members.",
       footNote:"© DebuggerPlus · Built with curiosity", footPortfolio:"Developer portfolio →" },
     ru: { title:"DebuggerPlus — Репозитории и проекты", navPortfolio:"Портфолио", navGithub:"GitHub ↗",
       h1:"Репозитории и проекты",
       hero:"Десктопные приложения, инструменты с ИИ и системы автоматизации — проекты, которые я развиваю. Названия и описания подтягиваются с GitHub API.",
       barHeading:"Избранные проекты", noDesc:"Описание не указано.", empty:"Проектов пока нет.",
       loading:"Загрузка репозиториев…", liveBadge:"Сайт ↗",
-      navContacts:"Контакты", ctHeading:"Контакты",
-      c1t:"GitHub", c1p:"Организация экосистемы: репозитории, код и материалы.",
-      c3t:"Telegram-группа", c3p:"Сообщество: обсуждение проектов и обучение.",
-      c4p:"Общение и поддержка участников сообщества.",
       footNote:"© DebuggerPlus · Сделано из любопытства", footPortfolio:"Портфолио разработчика →" }
   };
 
@@ -256,10 +217,6 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", String(on));
     });
-    document.querySelectorAll("[data-telegram-link]").forEach(a => { a.href = TELEGRAM[lang]; });
-    document.querySelectorAll("[data-telegram-url]").forEach(el => { el.textContent = TELEGRAM[lang].replace(/^https?:\/\//, ""); });
-    document.querySelectorAll("[data-discord-link]").forEach(a => { a.href = DISCORD[lang]; });
-    document.querySelectorAll("[data-discord-url]").forEach(el => { el.textContent = DISCORD[lang].replace(/^https?:\/\//, ""); });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     render();
   }
